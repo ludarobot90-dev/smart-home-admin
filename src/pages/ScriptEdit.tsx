@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import CodeMirror from "@uiw/react-codemirror";
+import { javascript } from "@codemirror/lang-javascript";
+import { oneDark } from "@codemirror/theme-one-dark";
 import { api } from "@/lib/api";
 import { stream } from "@/lib/stream";
 import type { ApiScript } from "@/api/stub_new";
@@ -107,13 +110,16 @@ export function ScriptEditPage() {
 
           <div className="grid gap-2">
             <Label htmlFor="source">Исходный код</Label>
-            <textarea
-              id="source"
-              className="min-h-[320px] w-full rounded-md border border-input bg-transparent p-3 font-mono text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-              spellCheck={false}
-              value={source}
-              onChange={(e) => setSource(e.target.value)}
-            />
+            <div className="overflow-hidden rounded-md border">
+              <CodeMirror
+                value={source}
+                theme={oneDark}
+                extensions={[javascript({ typescript: true })]}
+                basicSetup={{ lineNumbers: true, foldGutter: true, highlightActiveLine: true }}
+                onChange={(v) => setSource(v)}
+                minHeight="320px"
+              />
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
