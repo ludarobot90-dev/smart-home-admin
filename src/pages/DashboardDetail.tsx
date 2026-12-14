@@ -1,3 +1,4 @@
+import { errMessage } from "@/lib/errors";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -22,7 +23,7 @@ export function DashboardDetailPage() {
 
   if (isLoading) return <p className="text-sm text-muted-foreground">Загрузка...</p>;
   if (error)
-    return <p className="text-sm text-destructive">Ошибка: {(error as Error).message}</p>;
+    return <p className="text-sm text-destructive">Ошибка: {errMessage(error)}</p>;
 
   const d: ApiDashboard | undefined = data?.data;
   if (!d) return null;

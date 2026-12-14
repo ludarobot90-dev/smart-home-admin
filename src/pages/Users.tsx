@@ -1,3 +1,4 @@
+import { errMessage } from "@/lib/errors";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
@@ -30,7 +31,7 @@ export function UsersPage() {
       </CardHeader>
       <CardContent className="space-y-4">
         {isLoading && <p className="text-sm text-muted-foreground">Загрузка...</p>}
-        {error && <p className="text-sm text-destructive">Ошибка: {(error as Error).message}</p>}
+        {error && <p className="text-sm text-destructive">Ошибка: {errMessage(error)}</p>}
 
         <Table>
           <TableHeader>

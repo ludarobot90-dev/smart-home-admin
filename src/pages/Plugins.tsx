@@ -1,3 +1,4 @@
+import { errMessage } from "@/lib/errors";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -55,9 +56,9 @@ export function PluginsPage() {
       </CardHeader>
       <CardContent className="space-y-4">
         {isLoading && <p className="text-sm text-muted-foreground">Загрузка...</p>}
-        {error && <p className="text-sm text-destructive">Ошибка: {(error as Error).message}</p>}
+        {error && <p className="text-sm text-destructive">Ошибка: {errMessage(error)}</p>}
         {toggle.isError && (
-          <p className="text-sm text-destructive">Ошибка: {(toggle.error as Error).message}</p>
+          <p className="text-sm text-destructive">Ошибка: {errMessage(toggle.error)}</p>
         )}
 
         <Table>

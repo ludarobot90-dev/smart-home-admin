@@ -1,3 +1,4 @@
+import { errMessage } from "@/lib/errors";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -52,10 +53,10 @@ export function ScriptsPage() {
         </form>
 
         {isLoading && <p className="text-sm text-muted-foreground">Загрузка...</p>}
-        {error && <p className="text-sm text-destructive">Ошибка: {(error as Error).message}</p>}
+        {error && <p className="text-sm text-destructive">Ошибка: {errMessage(error)}</p>}
         {runScript.isError && (
           <p className="text-sm text-destructive">
-            Запуск не удался: {(runScript.error as Error).message}
+            Запуск не удался: {errMessage(runScript.error)}
           </p>
         )}
         {runScript.isSuccess && <p className="text-sm text-muted-foreground">Скрипт запущен ✅</p>}

@@ -1,3 +1,4 @@
+import { errMessage } from "@/lib/errors";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
@@ -52,9 +53,9 @@ export function VariablesPage() {
       </CardHeader>
       <CardContent className="space-y-4">
         {isLoading && <p className="text-sm text-muted-foreground">Загрузка...</p>}
-        {error && <p className="text-sm text-destructive">Ошибка: {(error as Error).message}</p>}
+        {error && <p className="text-sm text-destructive">Ошибка: {errMessage(error)}</p>}
         {save.isError && (
-          <p className="text-sm text-destructive">Ошибка: {(save.error as Error).message}</p>
+          <p className="text-sm text-destructive">Ошибка: {errMessage(save.error)}</p>
         )}
 
         <Table>

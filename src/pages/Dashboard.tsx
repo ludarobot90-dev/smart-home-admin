@@ -1,3 +1,4 @@
+import { errMessage } from "@/lib/errors";
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -99,7 +100,7 @@ export function DashboardPage() {
             {isLoading && <p className="text-sm text-muted-foreground">Загрузка...</p>}
             {error && (
               <p className="text-sm text-destructive">
-                Ошибка запроса: {(error as Error).message}
+                Ошибка запроса: {errMessage(error)}
               </p>
             )}
 

@@ -1,3 +1,4 @@
+import { errMessage } from "@/lib/errors";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -71,7 +72,7 @@ export function ScriptEditPage() {
   const script: ApiScript | undefined = data?.data;
 
   if (isLoading) return <p className="text-sm text-muted-foreground">Загрузка...</p>;
-  if (error) return <p className="text-sm text-destructive">Ошибка: {(error as Error).message}</p>;
+  if (error) return <p className="text-sm text-destructive">Ошибка: {errMessage(error)}</p>;
   if (!script) return null;
 
   return (
@@ -128,7 +129,7 @@ export function ScriptEditPage() {
               Проверить
             </Button>
             {save.isError && (
-              <span className="text-sm text-destructive">Ошибка: {(save.error as Error).message}</span>
+              <span className="text-sm text-destructive">Ошибка: {errMessage(save.error)}</span>
             )}
             {save.isSuccess && (
               <span className="text-sm text-muted-foreground">Сохранено ✅</span>

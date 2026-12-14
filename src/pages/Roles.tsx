@@ -1,3 +1,4 @@
+import { errMessage } from "@/lib/errors";
 import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,7 +22,7 @@ export function RolesPage() {
       </CardHeader>
       <CardContent className="space-y-4">
         {isLoading && <p className="text-sm text-muted-foreground">Загрузка...</p>}
-        {error && <p className="text-sm text-destructive">Ошибка: {(error as Error).message}</p>}
+        {error && <p className="text-sm text-destructive">Ошибка: {errMessage(error)}</p>}
 
         <Table>
           <TableHeader>
