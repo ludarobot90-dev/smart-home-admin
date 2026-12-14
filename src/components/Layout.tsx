@@ -11,6 +11,8 @@ const NAV = [
   { to: "/areas", label: "Зоны" },
   { to: "/dashboards", label: "Дашборды" },
   { to: "/plugins", label: "Плагины" },
+  { to: "/variables", label: "Переменные" },
+  { to: "/users", label: "Люди" },
 ];
 
 function StreamBadge() {

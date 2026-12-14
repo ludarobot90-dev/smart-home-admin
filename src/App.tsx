@@ -5,6 +5,9 @@ import { ScriptsPage } from "@/pages/Scripts";
 import { ScriptEditPage } from "@/pages/ScriptEdit";
 import { AreasPage } from "@/pages/Areas";
 import { PluginsPage } from "@/pages/Plugins";
+import { VariablesPage } from "@/pages/Variables";
+import { UsersPage } from "@/pages/Users";
+import { RolesPage } from "@/pages/Roles";
 import { DashboardDetailPage } from "@/pages/DashboardDetail";
 import { DashboardsPage } from "@/pages/Dashboards";
 import { Layout } from "@/components/Layout";
@@ -32,6 +35,9 @@ export default function App() {
         <Route path="/scripts/:id" element={<ScriptEditPage />} />
         <Route path="/areas" element={<AreasPage />} />
         <Route path="/plugins" element={<PluginsPage />} />
+        <Route path="/variables" element={<VariablesPage />} />
+        <Route path="/users" element={<UsersPage />} />
+        <Route path="/users/roles" element={<RolesPage />} />
         <Route path="/dashboards" element={<DashboardsPage />} />
         <Route path="/dashboards/:id" element={<DashboardDetailPage />} />
       </Route>
