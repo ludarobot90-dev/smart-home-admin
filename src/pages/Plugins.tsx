@@ -15,7 +15,9 @@ export function PluginsPage() {
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["plugins"],
-    queryFn: () => api.v1.pluginServiceGetPluginList({ page: 1, limit: 200 }),
+    // важно: без sort сервер по умолчанию сортирует по created_at,
+    // которого нет в таблице plugins -> 500 PLUGIN_LIST_ERROR
+    queryFn: () => api.v1.pluginServiceGetPluginList({ page: 1, limit: 200, sort: "+name" }),
     retry: 1,
   });
 
