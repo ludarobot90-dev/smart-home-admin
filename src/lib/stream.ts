@@ -19,6 +19,14 @@ export const useStreamStatus = create<StreamState>(() => ({
   status: "offline",
 }));
 
+// crypto.randomUUID требует secure context (https/localhost);
+// на http://192.168.x.x его нет - поэтому свой простой генератор
+let seq = 0;
+function uuid(): string {
+  seq += 1;
+  return `${Date.now().toString(36)}-${seq}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 class Stream {
   private ws: WebSocket | null = null;
   private subscribers: Map<string, Set<Handler>> = new Map();
@@ -102,7 +110,7 @@ class Stream {
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
     this.ws.send(
       JSON.stringify({
-        id: crypto.randomUUID(),
+        id: uuid(),
         query,
         body: payload !== undefined ? btoa(JSON.stringify(payload)) : undefined,
       }),
