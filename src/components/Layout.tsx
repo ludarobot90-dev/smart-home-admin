@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/stores/auth";
 import { useStreamStatus } from "@/lib/stream";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const NAV = [
   { to: "/", label: "Устройства" },
@@ -12,6 +13,8 @@ const NAV = [
   { to: "/dashboards", label: "Дашборды" },
   { to: "/plugins", label: "Плагины" },
   { to: "/variables", label: "Переменные" },
+  { to: "/backups", label: "Бэкапы" },
+  { to: "/server", label: "Сервер" },
   { to: "/users", label: "Люди" },
 ];
 
@@ -60,6 +63,7 @@ export function Layout() {
           </div>
           <div className="flex items-center gap-3">
             <StreamBadge />
+            <ThemeToggle />
             <Badge variant="secondary">{user?.nickname ?? user?.email ?? "user"}</Badge>
             <Button variant="outline" size="sm" onClick={() => logout()}>
               Выйти

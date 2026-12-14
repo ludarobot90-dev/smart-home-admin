@@ -8,6 +8,8 @@ import { PluginsPage } from "@/pages/Plugins";
 import { VariablesPage } from "@/pages/Variables";
 import { UsersPage } from "@/pages/Users";
 import { RolesPage } from "@/pages/Roles";
+import { BackupsPage } from "@/pages/Backups";
+import { ServerPage } from "@/pages/Server";
 import { DashboardDetailPage } from "@/pages/DashboardDetail";
 import { DashboardsPage } from "@/pages/Dashboards";
 import { Layout } from "@/components/Layout";
@@ -36,6 +38,8 @@ export default function App() {
         <Route path="/areas" element={<AreasPage />} />
         <Route path="/plugins" element={<PluginsPage />} />
         <Route path="/variables" element={<VariablesPage />} />
+        <Route path="/backups" element={<BackupsPage />} />
+        <Route path="/server" element={<ServerPage />} />
         <Route path="/users" element={<UsersPage />} />
         <Route path="/users/roles" element={<RolesPage />} />
         <Route path="/dashboards" element={<DashboardsPage />} />
